@@ -13,7 +13,7 @@ We develop an **in-browser no-code IDE for quantum computing** & right now we ar
 
 The company was founded in 2020 by quantum physicist [Piotr Migdał](https://p.migdal.pl) and designer [Klem Jankiewicz](https://jankiewiczstudio.com/). Our tech demo, Virtual Lab, is already being used worldwide by Stanford and Oxford universities. Our team is distributed over Warsaw, Tel-Aviv, Wrocław, and Kraków. We have a small office in Warsaw - you can work from there if you like. For more details about us, check out our website <https://quantumflytrap.com/>.
 
-Our current front-end stack is TypeScript, Vue.js, GitHub CI. For numerics, we use Rust + WASM. As a Frontend Developer, you will work closely with Paweł Grabarz, our Senior Software Engineer.
+Our current front-end stack is TypeScript, Vue.js, GitHub CI. For numerics, we use Rust + WASM. As a Frontend Developer, you will work closely with Wiktoria Grabarz, our Senior Software Engineer.
 
 ## Whom are we looking for?
 

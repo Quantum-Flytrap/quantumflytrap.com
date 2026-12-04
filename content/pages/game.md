@@ -11,13 +11,13 @@ Visit <https://quantumgame.io>.
 
 Our [Virtual Lab](/virtual-lab) has a game mode!
 
-More details in our recent preprint [P. Migdał, K. Jankiewicz, P. Grabarz, et al. "Visualizing quantum mechanics in an interactive simulation - Virtual Lab by Quantum Flytrap", arXiv:2203.13300](https://arxiv.org/abs/2203.13300).
+More details in our recent preprint [P. Migdał, K. Jankiewicz, W. Grabarz, et al. "Visualizing quantum mechanics in an interactive simulation - Virtual Lab by Quantum Flytrap", arXiv:2203.13300](https://arxiv.org/abs/2203.13300).
 
 ## Authors
 
 Quantum Game is being developed as a side project by [Quantum Flytrap](https://quantumflytrap.com/).
 
-Current developers are [Piotr Migdał](https://p.migdal.pl/), [Klem Jankiewicz](http://jankiewiczstudio.com/), [Paweł Grabarz](https://github.com/frizi), among other contributors. Generative soundtrack by [Pawel Janicki](https://www.paweljanicki.jp/).
+Current developers are [Piotr Migdał](https://p.migdal.pl/), [Klem Jankiewicz](http://jankiewiczstudio.com/), [Wiktoria Grabarz](https://github.com/frizi), among other contributors. Generative soundtrack by [Pawel Janicki](https://www.paweljanicki.jp/).
 
 Contact us at <contact@quantumflytrap.com>.
 

@@ -20,7 +20,7 @@ The team is fully remote, with founders based in Warsaw and Tel-Aviv.
 
 - Piotr Migdał, Ph.D. (quantum physicist, founder)
 - Klem Jankiewicz (designer, founder)
-- Paweł Grabarz (lead software engineer)
+- Wiktoria Grabarz (lead software engineer)
 - Agata Rakowiecka (operations manager)
 - Bijaya Dangol (frontend software engineer)
 
