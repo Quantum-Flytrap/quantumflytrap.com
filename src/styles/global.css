@@ -319,14 +319,6 @@ nav .nav-cta:hover { color: white; background: var(--accent-hover); }
 .publication-links strong { white-space: nowrap; font-weight: 500; color: var(--lilac); }
 .source-note { margin-top: 1rem; color: var(--muted); font-size: .78rem; }
 
-.content-section > .post-list-title { margin-top: 2.5rem; margin-bottom: .75rem; }
-.post-list { margin: 0; padding: 0; list-style: none; font-size: .92rem; }
-.post-list li { display: flex; flex-wrap: wrap; gap: 0 .75rem; }
-.post-list li + li { margin-top: .5rem; }
-.post-list a { color: var(--ink); }
-.post-list a:hover { color: var(--lilac); }
-.post-list span { color: var(--muted); }
-
 .about-intro {
   margin-bottom: clamp(2.5rem, 5vw, 4rem);
   display: grid;
@@ -366,7 +358,7 @@ nav .nav-cta:hover { color: white; background: var(--accent-hover); }
 .prose a { color: var(--ink); }
 .prose h2 { margin-top: 3.5rem; }
 .prose h2:first-child { margin-top: 0; }
-.prose img { margin: 2rem 0; border: 1px solid var(--line); border-radius: var(--radius); }
+.prose img { margin: 2rem 0; border: 1px solid var(--line); border-radius: var(--radius); height: auto; }
 .prose li { margin-bottom: .55rem; }
 .meta { color: var(--muted); font-size: .85rem; }
 
