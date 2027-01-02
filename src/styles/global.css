@@ -379,7 +379,7 @@ nav .nav-cta:hover { color: white; background: var(--accent-hover); }
 }
 .quote blockquote { margin: 0 0 1.1rem; color: var(--ink); font-size: 1.05rem; line-height: 1.55; }
 .quote figcaption { margin-top: auto; color: var(--muted); font-size: .84rem; }
-.quote figcaption a, .testimonial figcaption a { color: var(--text); }
+.quote figcaption a { color: var(--text); }
 /* Sections on the mentions page follow each other closely, with one even gap between them. */
 .mentions-page .content-section + .content-section { padding-top: 0; }
 .mentions-intro h1 { margin-bottom: 1.5rem; font-size: clamp(2.25rem, 4.5vw, 3.5rem); }
@@ -425,37 +425,31 @@ nav .nav-cta:hover { color: white; background: var(--accent-hover); }
 .mention-list li:hover .mention-excerpt,
 .mention-list li:focus-within .mention-excerpt { display: block; }
 
-/* Every quote occupies the same grid cell, so the box is always as tall as the longest one and nothing on the page moves when quotes change. */
+/* Every page of quotes occupies the same grid cell, so the box is always as tall as the tallest one and nothing below moves when they change. */
 .testimonial-carousel { display: grid; }
-.testimonial {
+.testimonial-page {
   grid-area: 1 / 1;
-  align-self: start;
-  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
   visibility: hidden;
   opacity: 0;
   transition: opacity .6s ease;
 }
-.testimonial.is-active { visibility: visible; opacity: 1; }
-.testimonial blockquote {
-  max-width: 58ch;
-  margin: 0 0 .75rem;
-  color: var(--ink);
-  font-family: var(--font-display);
-  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
-  font-weight: 500;
-  line-height: 1.35;
-  letter-spacing: -.01em;
-}
-.testimonial figcaption { color: var(--muted); font-size: .95rem; }
+.testimonial-page.is-active { visibility: visible; opacity: 1; }
 .attribution-name { color: var(--text); font-weight: 500; }
-.testimonial .attribution-name { color: var(--ink); }
-.testimonial-controls { margin-bottom: 1.75rem; grid-template-columns: repeat(var(--count), minmax(0, 1fr)); }
-.testimonial-control.is-active::after { animation: carousel-progress 8s linear forwards; }
-/* Pause only while the pointer or keyboard focus is on the quote itself. */
-.testimonials:has(.testimonial.is-active:hover) .testimonial-control.is-active::after,
-.testimonials:has(.testimonial.is-active:focus-within) .testimonial-control.is-active::after,
+.testimonial-controls { width: min(100%, 15rem); margin: 1.5rem auto 0; grid-template-columns: repeat(var(--count), minmax(0, 1fr)); }
+.testimonial-control.is-active::after { animation: carousel-progress 15s linear forwards; }
+/* Pause only while the pointer or keyboard focus is on the quotes themselves. */
+.testimonials:has(.testimonial-page.is-active:hover) .testimonial-control.is-active::after,
+.testimonials:has(.testimonial-page.is-active:focus-within) .testimonial-control.is-active::after,
 .testimonials.is-offscreen .testimonial-control.is-active::after { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) { .testimonial { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .testimonial-page { transition: none; } }
+/* On small screens: three stacked quotes, no rotation. */
+@media (max-width: 900px) {
+  .testimonial-page { grid-template-columns: 1fr; }
+  .testimonial-page:not(.is-active), .testimonial-controls { display: none; }
+}
 
 :focus-visible { outline: 2px solid var(--lilac); outline-offset: 3px; }
 
