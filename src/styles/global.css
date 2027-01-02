@@ -425,12 +425,13 @@ nav .nav-cta:hover { color: white; background: var(--accent-hover); }
 .mention-list li:hover .mention-excerpt,
 .mention-list li:focus-within .mention-excerpt { display: block; }
 
-/* Every quote occupies the same grid cell, so the box is always as tall as the tallest one and nothing on the page moves when quotes change. */
-.testimonial-carousel { display: grid; }
+/* Rows, as for the featured experiments: content, progress bar, caption. All quotes share them, so nothing moves when quotes change. */
+.testimonial-carousel { display: grid; grid-template-rows: auto auto auto; }
 /* The old quote fades out before the new one fades in; a crossfade would print one text over the other. */
 .testimonial {
-  grid-area: 1 / 1;
-  align-self: start;
+  grid-area: 1 / 1 / span 3;
+  display: grid;
+  grid-template-rows: subgrid;
   margin: 0;
   visibility: hidden;
   opacity: 0;
@@ -438,8 +439,9 @@ nav .nav-cta:hover { color: white; background: var(--accent-hover); }
 }
 .testimonial.is-active { visibility: visible; opacity: 1; transition: opacity .45s ease .25s, visibility 0s; }
 .testimonial blockquote {
+  align-self: center;
   max-width: 22em;
-  margin: 0 0 1rem;
+  margin: 0;
   color: var(--ink);
   font-family: var(--font-display);
   font-weight: 500;
@@ -451,10 +453,10 @@ nav .nav-cta:hover { color: white; background: var(--accent-hover); }
 .testimonial--l blockquote { font-size: clamp(1.6rem, 2.7vw, 2.25rem); }
 .testimonial--m blockquote { font-size: clamp(1.4rem, 2.2vw, 1.85rem); }
 .testimonial--s blockquote { max-width: 27em; font-size: clamp(1.2rem, 1.8vw, 1.5rem); line-height: 1.45; }
-.testimonial figcaption { color: var(--muted); font-size: .95rem; }
+.testimonial figcaption { grid-row: 3; margin-top: .6rem; color: var(--muted); font-size: .9rem; }
 .attribution-name { color: var(--text); font-weight: 500; }
 .testimonial .attribution-name { color: var(--ink); }
-.testimonial-controls { max-width: 15rem; margin-left: max(0px, (100% - var(--content)) / 2); grid-template-columns: repeat(var(--count), minmax(0, 1fr)); }
+.testimonial-controls { z-index: 1; grid-area: 2 / 1; margin-top: 1.5rem; grid-template-columns: repeat(var(--count), minmax(0, 1fr)); }
 .testimonial-control.is-active::after { animation: carousel-progress var(--duration) linear forwards; }
 /* Pause only while the pointer or keyboard focus is on the quote itself. */
 .testimonials:has(.testimonial.is-active:hover) .testimonial-control.is-active::after,

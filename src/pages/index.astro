@@ -130,17 +130,17 @@ const quoteSeconds = (quote = "") => Math.round(5 + quote.length / 25);
           <figcaption><Attribution item={mention} focusable={index === 0} /></figcaption>
         </figure>
       ))}
-    </div>
-    <div class="carousel-controls testimonial-controls" style={`--count: ${featuredMentions.length}`} aria-label="Quotes about Virtual Lab">
-      {featuredMentions.map((mention, index) => (
-        <button
-          class:list={{ "testimonial-control": true, "is-active": index === 0 }}
-          style={`--duration: ${quoteSeconds(mention.quote)}s`}
-          type="button"
-          aria-label={`Quote by ${mention.quotedBy ?? mention.authors ?? mention.venue}`}
-          aria-pressed={index === 0 ? "true" : "false"}
-        ></button>
-      ))}
+      <div class="carousel-controls testimonial-controls" style={`--count: ${featuredMentions.length}`} aria-label="Quotes about Virtual Lab">
+        {featuredMentions.map((mention, index) => (
+          <button
+            class:list={{ "testimonial-control": true, "is-active": index === 0 }}
+            style={`--duration: ${quoteSeconds(mention.quote)}s`}
+            type="button"
+            aria-label={`Quote by ${mention.quotedBy ?? mention.authors ?? mention.venue}`}
+            aria-pressed={index === 0 ? "true" : "false"}
+          ></button>
+        ))}
+      </div>
     </div>
   </section>
 
