@@ -90,7 +90,7 @@ nav .nav-cta {
 nav .nav-cta:hover { color: white; background: var(--accent-hover); }
 
 .hero-simple {
-  padding: clamp(3.5rem, 8vw, 7rem) var(--gutter);
+  padding: clamp(3.5rem, 8vw, 7rem) max(var(--gutter), (100% - 1240px) / 2);
   display: grid;
   grid-template-columns: minmax(280px, .85fr) minmax(400px, 1fr);
   gap: clamp(2.5rem, 5vw, 5rem);
@@ -209,27 +209,8 @@ nav .nav-cta:hover { color: white; background: var(--accent-hover); }
   .carousel-control.is-active::after, .testimonial-control.is-active::after { width: 100%; animation: none; }
 }
 
-.project-status {
-  max-width: 44ch;
-  margin: 1.5rem 0 0;
-  padding-left: 1.05rem;
-  text-indent: -1.05rem;
-  color: var(--muted);
-  font-size: .8rem;
-  line-height: 1.6;
-}
+.project-status { max-width: 46ch; margin: 1.5rem 0 0; color: var(--text); }
 .project-status strong { color: var(--ink); font-weight: 500; }
-.project-status::before {
-  width: .4rem;
-  height: .4rem;
-  margin-right: .65rem;
-  display: inline-block;
-  vertical-align: .12em;
-  border-radius: 50%;
-  background: var(--lilac);
-  box-shadow: 0 0 10px var(--lilac);
-  content: "";
-}
 
 .content-section { padding: clamp(3rem, 5.4vw, 4.8rem) var(--gutter); }
 .content-section > * {
