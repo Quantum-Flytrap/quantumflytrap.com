@@ -337,7 +337,7 @@ nav .nav-cta:hover { color: white; background: var(--accent-hover); }
 .about-rock .eyelid-mask { transform: translateY(calc(var(--eye-y) * 8px - 1px)); transition: transform .3s; }
 .about-summary {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(1.5rem, 4vw, 3.5rem);
 }
 .about-summary > div { padding-top: 1.25rem; border-top: 1px solid var(--line-strong); }
