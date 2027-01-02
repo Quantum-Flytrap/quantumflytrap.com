@@ -119,30 +119,28 @@ const quoteSeconds = (quote = "") => Math.round(5 + quote.length / 25);
   </section>
 
   <section id="testimonials" class="content-section testimonials">
-    <div class="testimonial-layout">
+    <div class="section-title">
       <h2>Testimonials</h2>
-      <div class="testimonial-carousel">
-        {featuredMentions.map((mention, index) => (
-          <figure class:list={["testimonial", `testimonial--${quoteSize(mention.quote)}`, { "is-active": index === 0 }]} aria-hidden={index === 0 ? undefined : "true"}>
-            <blockquote>“{mention.quote}”</blockquote>
-            <figcaption><Attribution item={mention} focusable={index === 0} /></figcaption>
-          </figure>
-        ))}
-      </div>
-      <div class="testimonial-nav">
-        <a class="text-link" href="/mentions/#quotes">More testimonials →</a>
-        <div class="carousel-controls testimonial-controls" style={`--count: ${featuredMentions.length}`} aria-label="Quotes about Virtual Lab">
-          {featuredMentions.map((mention, index) => (
-            <button
-              class:list={{ "testimonial-control": true, "is-active": index === 0 }}
-              style={`--duration: ${quoteSeconds(mention.quote)}s`}
-              type="button"
-              aria-label={`Quote by ${mention.quotedBy ?? mention.authors ?? mention.venue}`}
-              aria-pressed={index === 0 ? "true" : "false"}
-            ></button>
-          ))}
-        </div>
-      </div>
+      <a class="text-link" href="/mentions/#quotes">More testimonials →</a>
+    </div>
+    <div class="testimonial-carousel">
+      {featuredMentions.map((mention, index) => (
+        <figure class:list={["testimonial", `testimonial--${quoteSize(mention.quote)}`, { "is-active": index === 0 }]} aria-hidden={index === 0 ? undefined : "true"}>
+          <blockquote>“{mention.quote}”</blockquote>
+          <figcaption><Attribution item={mention} focusable={index === 0} /></figcaption>
+        </figure>
+      ))}
+    </div>
+    <div class="carousel-controls testimonial-controls" style={`--count: ${featuredMentions.length}`} aria-label="Quotes about Virtual Lab">
+      {featuredMentions.map((mention, index) => (
+        <button
+          class:list={{ "testimonial-control": true, "is-active": index === 0 }}
+          style={`--duration: ${quoteSeconds(mention.quote)}s`}
+          type="button"
+          aria-label={`Quote by ${mention.quotedBy ?? mention.authors ?? mention.venue}`}
+          aria-pressed={index === 0 ? "true" : "false"}
+        ></button>
+      ))}
     </div>
   </section>
 
