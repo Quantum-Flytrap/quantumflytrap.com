@@ -12,6 +12,8 @@
   --lilac: #cdb4f0;
   --periwinkle: #7d7dfa;
   --gutter: clamp(1.25rem, 6vw, 6rem);
+  --content: 1440px;
+  --edge: max(var(--gutter), (100% - var(--content)) / 2);
   --radius: 8px;
   --radius-button: 4px;
   --font-display: Montserrat, ui-sans-serif, system-ui, sans-serif;
@@ -59,7 +61,7 @@ p { max-width: 68ch; }
 
 .site-header {
   min-height: 72px;
-  padding: .8rem clamp(1.25rem, 5vw, 5rem);
+  padding: .8rem var(--edge);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -90,7 +92,7 @@ nav .nav-cta {
 nav .nav-cta:hover { color: white; background: var(--accent-hover); }
 
 .hero-simple {
-  padding: clamp(3.5rem, 8vw, 7rem) var(--gutter);
+  padding: clamp(3.5rem, 8vw, 7rem) var(--edge) clamp(2rem, 4vw, 3.5rem);
   display: grid;
   grid-template-columns: minmax(280px, .85fr) minmax(400px, 1fr);
   gap: clamp(2.5rem, 5vw, 5rem);
@@ -209,31 +211,13 @@ nav .nav-cta:hover { color: white; background: var(--accent-hover); }
   .carousel-control.is-active::after, .testimonial-control.is-active::after { width: 100%; animation: none; }
 }
 
-.project-status {
-  max-width: 44ch;
-  margin: 1.5rem 0 0;
-  padding-left: 1.05rem;
-  text-indent: -1.05rem;
-  color: var(--muted);
-  font-size: .8rem;
-  line-height: 1.6;
-}
+.project-status { max-width: 46ch; margin: 1.5rem 0 0; color: var(--text); }
+.project-status a { white-space: nowrap; }
 .project-status strong { color: var(--ink); font-weight: 500; }
-.project-status::before {
-  width: .4rem;
-  height: .4rem;
-  margin-right: .65rem;
-  display: inline-block;
-  vertical-align: .12em;
-  border-radius: 50%;
-  background: var(--lilac);
-  box-shadow: 0 0 10px var(--lilac);
-  content: "";
-}
 
 .content-section { padding: clamp(3rem, 5.4vw, 4.8rem) var(--gutter); }
 .content-section > * {
-  max-width: 1240px;
+  max-width: var(--content);
   margin-left: auto;
   margin-right: auto;
 }
@@ -319,14 +303,15 @@ nav .nav-cta:hover { color: white; background: var(--accent-hover); }
 .publication-links strong { white-space: nowrap; font-weight: 500; color: var(--lilac); }
 .source-note { margin-top: 1rem; color: var(--muted); font-size: .78rem; }
 
+.about { padding-top: 1.5rem; }
 .about-intro {
-  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  margin-bottom: 2.5rem;
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   gap: 2rem clamp(2rem, 5vw, 5rem);
-  align-items: center;
+  align-items: start;
 }
-.about-intro p { max-width: none; margin: 0; font-size: .92rem; }
+.about-intro p { max-width: none; margin: 0; font-size: 1.05rem; }
 .about-intro p + p { margin-top: 1rem; }
 .about-rock { justify-self: center; width: min(100%, 220px); height: auto; }
 .about-rock { --eye-x: 0; --eye-y: 0; }
@@ -337,8 +322,11 @@ nav .nav-cta:hover { color: white; background: var(--accent-hover); }
 .about-rock .eyelid-mask { transform: translateY(calc(var(--eye-y) * 8px - 1px)); transition: transform .3s; }
 .about-summary {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+@media (min-width: 1500px) {
+  .about-summary { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5rem; }
 }
 .about-summary > div { padding-top: 1.25rem; border-top: 1px solid var(--line-strong); }
 .about-summary h3 { margin-bottom: .75rem; }
@@ -347,18 +335,18 @@ nav .nav-cta:hover { color: white; background: var(--accent-hover); }
 .about-summary ul { margin: 0; padding-left: 1.2rem; }
 .about-summary li { margin-bottom: .4rem; font-size: .9rem; }
 
-.page-hero {
-  padding: clamp(3.5rem, 7vw, 6rem) clamp(1.25rem, 9vw, 10rem);
-  border-bottom: 1px solid var(--line);
-}
-.page-hero h1 { max-width: 900px; }
-.page-hero .lead { color: var(--text); }
-.prose { padding: clamp(3.5rem, 6vw, 6rem) clamp(1.25rem, 9vw, 10rem); }
-.prose > * { max-width: 780px; }
+/* Posts: a single centered reading column. */
+.page-hero, .prose { padding-inline: max(var(--gutter), (100% - 720px) / 2); }
+.page-hero { padding-top: clamp(2.5rem, 5vw, 4.5rem); }
+.page-hero h1 { margin-bottom: 1rem; font-size: clamp(2rem, 4vw, 2.75rem); line-height: 1.15; text-wrap: balance; }
+.page-hero .lead { margin: 0; color: var(--text); font-size: 1.15rem; text-wrap: balance; }
+.prose { padding-top: 2.5rem; padding-bottom: clamp(3.5rem, 6vw, 6rem); line-height: 1.75; }
+.prose p, .prose li { max-width: none; text-wrap: pretty; }
+.prose ul { padding-left: 1.25rem; }
 .prose a { color: var(--ink); }
 .prose h2 { margin-top: 3.5rem; }
 .prose h2:first-child { margin-top: 0; }
-.prose img { margin: 2rem 0; border: 1px solid var(--line); border-radius: var(--radius); }
+.prose img { margin: 2rem 0; border: 1px solid var(--line); border-radius: var(--radius); height: auto; }
 .prose li { margin-bottom: .55rem; }
 .meta { color: var(--muted); font-size: .85rem; }
 
@@ -437,37 +425,44 @@ nav .nav-cta:hover { color: white; background: var(--accent-hover); }
 .mention-list li:hover .mention-excerpt,
 .mention-list li:focus-within .mention-excerpt { display: block; }
 
-/* Every quote occupies the same grid cell, so the box is always as tall as the longest one and nothing on the page moves when quotes change. */
-.testimonial-carousel { display: grid; }
+/* Rows, as for the featured experiments: content, progress bar, caption. All quotes share them, so nothing moves when quotes change. */
+.testimonial-carousel { display: grid; grid-template-rows: auto auto auto; }
+/* The old quote fades out before the new one fades in; a crossfade would print one text over the other. */
 .testimonial {
-  grid-area: 1 / 1;
-  align-self: start;
+  grid-area: 1 / 1 / span 3;
+  display: grid;
+  grid-template-rows: subgrid;
   margin: 0;
   visibility: hidden;
   opacity: 0;
-  transition: opacity .6s ease;
+  transition: opacity .25s ease, visibility 0s .25s;
 }
-.testimonial.is-active { visibility: visible; opacity: 1; }
+.testimonial.is-active { visibility: visible; opacity: 1; transition: opacity .45s ease .25s, visibility 0s; }
 .testimonial blockquote {
-  max-width: 58ch;
-  margin: 0 0 .75rem;
+  align-self: center;
+  max-width: 22em;
+  margin: 0;
   color: var(--ink);
   font-family: var(--font-display);
-  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
   font-weight: 500;
-  line-height: 1.35;
+  line-height: 1.3;
   letter-spacing: -.01em;
+  text-wrap: balance;
 }
-.testimonial figcaption { color: var(--muted); font-size: .95rem; }
+.testimonial--xl blockquote { font-size: clamp(2rem, 3.4vw, 2.9rem); line-height: 1.15; }
+.testimonial--l blockquote { font-size: clamp(1.6rem, 2.7vw, 2.25rem); }
+.testimonial--m blockquote { font-size: clamp(1.4rem, 2.2vw, 1.85rem); }
+.testimonial--s blockquote { max-width: 27em; font-size: clamp(1.2rem, 1.8vw, 1.5rem); line-height: 1.45; }
+.testimonial figcaption { grid-row: 3; margin-top: .6rem; color: var(--muted); font-size: .9rem; }
 .attribution-name { color: var(--text); font-weight: 500; }
 .testimonial .attribution-name { color: var(--ink); }
-.testimonial-controls { margin-bottom: 1.75rem; grid-template-columns: repeat(var(--count), minmax(0, 1fr)); }
-.testimonial-control.is-active::after { animation: carousel-progress 8s linear forwards; }
+.testimonial-controls { z-index: 1; grid-area: 2 / 1; margin-top: 1.5rem; grid-template-columns: repeat(var(--count), minmax(0, 1fr)); }
+.testimonial-control.is-active::after { animation: carousel-progress var(--duration) linear forwards; }
 /* Pause only while the pointer or keyboard focus is on the quote itself. */
 .testimonials:has(.testimonial.is-active:hover) .testimonial-control.is-active::after,
 .testimonials:has(.testimonial.is-active:focus-within) .testimonial-control.is-active::after,
 .testimonials.is-offscreen .testimonial-control.is-active::after { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) { .testimonial { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .testimonial, .testimonial.is-active { transition: none; } }
 
 :focus-visible { outline: 2px solid var(--lilac); outline-offset: 3px; }
 
