@@ -335,14 +335,14 @@ nav .nav-cta:hover { color: white; background: var(--accent-hover); }
 .about-summary ul { margin: 0; padding-left: 1.2rem; }
 .about-summary li { margin-bottom: .4rem; font-size: .9rem; }
 
-.page-hero {
-  padding: clamp(3.5rem, 7vw, 6rem) var(--edge);
-  border-bottom: 1px solid var(--line);
-}
-.page-hero h1 { max-width: 900px; }
-.page-hero .lead { color: var(--text); }
-.prose { padding: clamp(3.5rem, 6vw, 6rem) var(--edge); }
-.prose > * { max-width: 780px; }
+/* Posts: a single centered reading column. */
+.page-hero, .prose { padding-inline: max(var(--gutter), (100% - 720px) / 2); }
+.page-hero { padding-top: clamp(2.5rem, 5vw, 4.5rem); }
+.page-hero h1 { margin-bottom: 1rem; font-size: clamp(2rem, 4vw, 2.75rem); line-height: 1.15; text-wrap: balance; }
+.page-hero .lead { margin: 0; color: var(--text); font-size: 1.15rem; text-wrap: balance; }
+.prose { padding-top: 2.5rem; padding-bottom: clamp(3.5rem, 6vw, 6rem); line-height: 1.75; }
+.prose p, .prose li { max-width: none; text-wrap: pretty; }
+.prose ul { padding-left: 1.25rem; }
 .prose a { color: var(--ink); }
 .prose h2 { margin-top: 3.5rem; }
 .prose h2:first-child { margin-top: 0; }
