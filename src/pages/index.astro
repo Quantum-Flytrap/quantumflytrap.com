@@ -30,8 +30,9 @@ const experiments = [
   },
 ];
 
-// Three quotes at a time.
-const quotePages = Array.from({ length: Math.ceil(featuredMentions.length / 3) }, (_, i) => featuredMentions.slice(i * 3, i * 3 + 3));
+// Shorter quotes are set larger, so that each fills a similar space, and stay on screen for less time.
+const quoteSize = (quote = "") => (quote.length < 45 ? "xl" : quote.length < 85 ? "l" : quote.length < 125 ? "m" : "s");
+const quoteSeconds = (quote = "") => Math.round(5 + quote.length / 25);
 ---
 
 <SiteLayout>
@@ -118,31 +119,30 @@ const quotePages = Array.from({ length: Math.ceil(featuredMentions.length / 3) }
   </section>
 
   <section id="testimonials" class="content-section testimonials">
-    <div class="section-title">
+    <div class="testimonial-layout">
       <h2>Testimonials</h2>
-      <a class="text-link" href="/mentions/#quotes">More testimonials →</a>
-    </div>
-    <div class="testimonial-carousel">
-      {quotePages.map((page, index) => (
-        <div class:list={{ "testimonial-page": true, "is-active": index === 0 }} aria-hidden={index === 0 ? undefined : "true"}>
-          {page.map((mention) => (
-            <figure class="quote">
-              <blockquote>“{mention.quote}”</blockquote>
-              <figcaption><Attribution item={mention} focusable={index === 0} /></figcaption>
-            </figure>
+      <div class="testimonial-carousel">
+        {featuredMentions.map((mention, index) => (
+          <figure class:list={["testimonial", `testimonial--${quoteSize(mention.quote)}`, { "is-active": index === 0 }]} aria-hidden={index === 0 ? undefined : "true"}>
+            <blockquote>“{mention.quote}”</blockquote>
+            <figcaption><Attribution item={mention} focusable={index === 0} /></figcaption>
+          </figure>
+        ))}
+      </div>
+      <div class="testimonial-nav">
+        <a class="text-link" href="/mentions/#quotes">More testimonials →</a>
+        <div class="carousel-controls testimonial-controls" style={`--count: ${featuredMentions.length}`} aria-label="Quotes about Virtual Lab">
+          {featuredMentions.map((mention, index) => (
+            <button
+              class:list={{ "testimonial-control": true, "is-active": index === 0 }}
+              style={`--duration: ${quoteSeconds(mention.quote)}s`}
+              type="button"
+              aria-label={`Quote by ${mention.quotedBy ?? mention.authors ?? mention.venue}`}
+              aria-pressed={index === 0 ? "true" : "false"}
+            ></button>
           ))}
         </div>
-      ))}
-    </div>
-    <div class="carousel-controls testimonial-controls" style={`--count: ${quotePages.length}`} aria-label="Quotes about Virtual Lab">
-      {quotePages.map((_, index) => (
-        <button
-          class:list={{ "testimonial-control": true, "is-active": index === 0 }}
-          type="button"
-          aria-label={`Quotes, page ${index + 1} of ${quotePages.length}`}
-          aria-pressed={index === 0 ? "true" : "false"}
-        ></button>
-      ))}
+      </div>
     </div>
   </section>
 
@@ -254,7 +254,7 @@ const quotePages = Array.from({ length: Math.ceil(featuredMentions.length / 3) }
       control.addEventListener("animationend", () => showExperiment((index + 1) % controls.length));
     });
 
-    const quotes = [...document.querySelectorAll<HTMLElement>(".testimonial-page")];
+    const quotes = [...document.querySelectorAll<HTMLElement>(".testimonial")];
     const quoteArea = document.querySelector<HTMLElement>(".testimonials");
     const quoteControls = [...document.querySelectorAll<HTMLButtonElement>(".testimonial-control")];
 
@@ -263,10 +263,9 @@ const quotePages = Array.from({ length: Math.ceil(featuredMentions.length / 3) }
         const active = i === index;
         quote.classList.toggle("is-active", active);
         quote.toggleAttribute("aria-hidden", !active);
-        quote.querySelectorAll("a").forEach((link) => {
-          if (active) link.removeAttribute("tabindex");
-          else link.setAttribute("tabindex", "-1");
-        });
+        const link = quote.querySelector("a");
+        if (active) link?.removeAttribute("tabindex");
+        else link?.setAttribute("tabindex", "-1");
       });
       quoteControls.forEach((control, i) => {
         control.classList.toggle("is-active", i === index);
